@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Govind – Legendary Roast 🔥</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #1e272e, #000);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      padding: 35px;
+      border-radius: 25px;
+      text-align: center;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+      backdrop-filter: blur(12px);
+      animation: pop 0.8s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.6); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .name {
+      font-size: 46px;
+      font-weight: 800;
+      color: #ff4757;
+      text-shadow: 0 0 15px #ff4757;
+      display: inline-block;
+      animation: spin 2.5s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .roast {
+      margin-top: 25px;
+      font-size: 16px;
+      min-height: 70px;
+      color: #feca57;
+      animation: fade 0.5s ease;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .counter {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #ccc;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #ff4757, #ff6b81);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.12);
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    .shake {
+      animation: shake 0.3s;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-6px); }
+      100% { transform: translateX(0); }
+    }
+
+    .emoji {
+      position: absolute;
+      font-size: 24px;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-10vh); opacity: 1; }
+      to { transform: translateY(110vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <div class="name">Govind</div>
+
+  <div class="roast" id="roastText">
+    Initializing legendary roast engine… 🔥
+  </div>
+
+  <button onclick="roast()">LEGENDARY ROAST 😈</button>
+
+  <div class="counter">
+    Total roasts survived: <span id="count">0</span>
+  </div>
+
+  <div class="footer">
+    Designed & Developed by Piyush 🚀
+  </div>
+</div>
+
+<script>
+  const roasts = [
+    "Govind thinks multitasking means using phone and doing nothing simultaneously 🤡",
+    "Govind’s ideas are so advanced that even he doesn’t understand them 💀",
+    "Govind loads slower than a government website 🐌",
+    "Govind brings confidence where logic is optional 😎",
+    "Govind is the human version of 'skip intro' ⏭️",
+    "Govind’s brain runs on low power mode 🔋",
+    "Govind.exe is legendary… legendary confused 🤖",
+    "Govind is proof that vibes don’t need IQ 😂"
+  ];
+
+  let roastCount = 0;
+
+  function roast() {
+    const text = document.getElementById("roastText");
+    const card = document.getElementById("card");
+    const random = Math.floor(Math.random() * roasts.length);
+
+    text.innerHTML = roasts[random];
+
+    roastCount++;
+    document.getElementById("count").innerText = roastCount;
+
+    // Screen shake
+    card.classList.add("shake");
+    setTimeout(() => card.classList.remove("shake"), 300);
+
+    // Emoji rain
+    for (let i = 0; i < 8; i++) {
+      const e = document.createElement("div");
+      e.className = "emoji";
+      e.innerText = ["😂","🔥","🤡","💀","😈"][Math.floor(Math.random()*5)];
+      e.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(e);
+      setTimeout(() => e.remove(), 3000);
+    }
+  }
+
+  // Auto roast every 5 seconds 😈
+  setInterval(roast, 5000);
+</script>
+
+</body>
+</html>
+
